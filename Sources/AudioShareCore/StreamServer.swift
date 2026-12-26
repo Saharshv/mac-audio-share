@@ -123,6 +123,7 @@ private final class PageHandler: ChannelInboundHandler, RemovableChannelHandler,
 
     private static let files: [String: (type: String, body: [UInt8])] = [
         "/": ("text/html; charset=utf-8", PackageResources.index_html),
+        "/i18n.js": ("text/javascript; charset=utf-8", PackageResources.i18n_js),
         "/receiver.js": ("text/javascript; charset=utf-8", PackageResources.receiver_js),
         "/keepawake.mp4": ("video/mp4", PackageResources.keepawake_mp4),
     ]

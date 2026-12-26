@@ -21,6 +21,7 @@ let package = Package(
             ],
             resources: [
                 .embedInCode("Web/index.html"),
+                .embedInCode("Web/i18n.js"),
                 .embedInCode("Web/receiver.js"),
                 .embedInCode("Web/keepawake.mp4"),
             ]

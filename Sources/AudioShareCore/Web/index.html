@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mac Audio Share</title>
+<title data-i18n="title">Mac Audio Share</title>
 <style>
   :root { color-scheme: light dark; --accent: #0a6cff; }
   * { box-sizing: border-box; }
@@ -19,36 +19,38 @@
                      padding: 12px; width: 100%; border: 1px solid GrayText; border-radius: 12px; background: Field; color: FieldText; }
   input[type=range] { width: 100%; accent-color: var(--accent); }
   label { display: grid; gap: 8px; }
-  label span { display: flex; justify-content: space-between; }
-  output { font-variant-numeric: tabular-nums; }
+  label > span { display: flex; justify-content: space-between; align-items: baseline; }
+  output { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
   .stack { display: grid; gap: 20px; }
   .row { display: flex; gap: 8px; }
   .hint { font-size: 14px; opacity: .75; }
   [hidden] { display: none !important; }
   video { position: fixed; width: 1px; height: 1px; opacity: .01; pointer-events: none; }
+  input[type=text] { direction: ltr; unicode-bidi: isolate; }
 </style>
 <main>
-  <h1>Mac Audio Share</h1>
+  <h1 data-i18n="title">Mac Audio Share</h1>
   <form id="join">
-    <label id="codeField"><span>Code shown on the Mac</span>
+    <label id="codeField"><span data-i18n="codeLabel">Code shown on the Mac</span>
       <input id="code" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false">
     </label>
     <p id="joinHint" class="hint" role="alert"></p>
-    <button style="width:100%;margin-top:12px">Listen on this device</button>
+    <button data-i18n="listenButton" style="width:100%;margin-top:12px">Listen on this device</button>
   </form>
   <section id="player" hidden class="stack">
-    <p id="status" role="status">Connecting…</p>
-    <label><span>Volume <output id="volumeOut"></output></span>
+    <p id="status" role="status" data-i18n="connecting">Connecting…</p>
+    <label><span><span data-i18n="volume">Volume</span> <output id="volumeOut"></output></span>
       <input id="volume" type="range" min="0" max="100" value="100"></label>
-    <label><span>Timing <output id="trimOut"></output></span>
+    <label><span><span data-i18n="timing">Timing</span> <output id="trimOut"></output></span>
       <input id="trim" type="range" min="-300" max="300" step="5" value="0"></label>
     <div class="row">
-      <button class="small" id="earlier" type="button">Play earlier</button>
-      <button class="small" id="later" type="button">Play later</button>
+      <button class="small" id="earlier" type="button" data-i18n="earlier">Play earlier</button>
+      <button class="small" id="later" type="button" data-i18n="later">Play later</button>
     </div>
-    <p class="hint">If this device sounds late, for example on Bluetooth headphones, tap “Play earlier”. Keep this page open while listening.</p>
+    <p class="hint" data-i18n="timingHint">If this device sounds late, for example on Bluetooth headphones, tap “Play earlier”. Keep this page open while listening.</p>
   </section>
 </main>
 <video id="awake" src="/keepawake.mp4" playsinline loop preload="auto" aria-hidden="true" tabindex="-1"></video>
+<script src="/i18n.js"></script>
 <script src="/receiver.js"></script>
 </html>

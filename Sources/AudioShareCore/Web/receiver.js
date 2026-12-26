@@ -19,6 +19,9 @@ const MAX_SKEW = 0.002;
 const $ = id => document.getElementById(id);
 const median = a => a.slice().sort((x, y) => x - y)[a.length >> 1];
 
+const { t, apply: applyI18n } = window.AudioShareI18n;
+applyI18n(document);
+
 /** Mac clock minus performance.now(), taken from the fastest recent round trips. */
 class ServerClock {
   samples = [];
@@ -204,7 +207,7 @@ function connect() {
       for (let i = 0; i < 12; i++) setTimeout(ping, i * 80);
     } else if (m.type === 'denied') {
       denied = true;
-      showJoin('That code is not right. Check the one shown on the Mac.');
+      showJoin(t('badCode'));
     }
   };
   ws.onclose = () => { if (!denied && socket === ws) setTimeout(connect, opened ? 500 : 2000); };
@@ -222,10 +225,10 @@ function status() {
   if (!socket || $('player').hidden) return;
   const interrupted = player.ctx.state !== 'running';
   const playing = !interrupted && player.receiving && player.position !== null;
-  $('status').textContent = socket.readyState !== WebSocket.OPEN ? 'Can’t reach the Mac. Trying again…'
-    : interrupted ? 'Paused by this device. Tap anywhere to resume.'
-    : playing ? 'Playing in sync.'
-    : player.receiving ? 'Syncing…' : 'Connected. Waiting for the Mac to start sharing.';
+  $('status').textContent = socket.readyState !== WebSocket.OPEN ? t('unreachable')
+    : interrupted ? t('paused')
+    : playing ? t('playing')
+    : player.receiving ? t('syncing') : t('waiting');
   send({ type: 'status', state: playing ? 'playing' : 'waiting', syncMs: playing ? player.errorMs : null });
 }
 
@@ -239,7 +242,7 @@ function resume() {
 $('join').addEventListener('submit', event => {
   event.preventDefault();
   code = $('code').value.trim().toUpperCase();
-  if (!code) return showJoin('Enter the code shown on the Mac.');
+  if (!code) return showJoin(t('enterCode'));
   if (!player) {
     if (navigator.audioSession) navigator.audioSession.type = 'playback';
     player = new Player();
@@ -250,7 +253,7 @@ $('join').addEventListener('submit', event => {
   }
   $('join').hidden = true;
   $('player').hidden = false;
-  $('status').textContent = 'Connecting…';
+  $('status').textContent = t('connecting');
   resume();
   connect();
 });
@@ -260,7 +263,12 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) resu
 function applySettings() {
   const volume = +$('volume').value, trim = +$('trim').value;
   $('volumeOut').textContent = `${volume}%`;
-  $('trimOut').textContent = trim === 0 ? 'automatic' : `${Math.abs(trim)} ms ${trim < 0 ? 'earlier' : 'later'}`;
+  $('trimOut').textContent = trim === 0
+    ? t('trimAuto')
+    : t('trimOffset', {
+        ms: Math.abs(trim),
+        dir: trim < 0 ? t('dirEarlier') : t('dirLater'),
+      });
   if (player) {
     player.gain.gain.value = (volume / 100) ** 2;
     player.trimMs = trim;
